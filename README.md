@@ -1,20 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# TixFlow
 
-## Getting Started
+**Event ticketing and payments platform for Kenya.** Organisers sell tickets through M-Pesa and card, check people in at the gate (even offline), and withdraw their earnings to M-Pesa or a bank, with every shilling reconciled.
 
-First, run the development server:
+**Live:** [tixflow-pxml.onrender.com](https://tixflow-pxml.onrender.com)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+![Next.js](https://img.shields.io/badge/Next.js-000?logo=next.js) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) ![Prisma](https://img.shields.io/badge/Prisma-2D3748?logo=prisma) ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white) ![M-Pesa](https://img.shields.io/badge/M--Pesa_Daraja-4CAF50)
+
+## What it does
+
+- **Multi-tenant:** each organiser gets their own public page, dashboard, staff and payouts.
+- **Payments:** M-Pesa STK Push and card (IntaSend), promo codes, booking fees, and *Lipa Pole Pole* instalment plans that reserve seats on a deposit.
+- **Payouts and refunds:** organisers, promoters and refunded buyers are paid through Daraja B2C/B2B, behind an emailed confirmation code and platform-admin approval.
+- **At the gate:** QR tickets scanned by phone camera or hardware scanner, re-entry rules, a live check-in dashboard, and an offline mode that queues scans and syncs them in order.
+- **Before and after the event:** WhatsApp, SMS and email delivery, reminders, live polls and Q&A rooms, feedback surveys, attendance certificates, and an exhibitor lead-capture portal.
+- **Growth:** promoter links with commission tracking, waitlists, ticket transfers.
+
+## Engineering highlights
+
+- **Money is never trusted from a callback alone.** M-Pesa callbacks are signed and re-checked; a reconcile job asks Safaricom and IntaSend about any order still pending, so a lost callback never means a lost ticket or a double charge.
+- **The server re-prices every checkout** (`src/lib/pricing.ts`, `src/lib/checkoutQuote.ts`), so the total shown is the total charged, whatever the client sends.
+- **Balances are derived, not stored:** organiser balance = takings - fees - payouts - promoter commission, computed from orders and payouts.
+- **Secrets fail closed:** in production a route that needs a missing secret refuses to run; admin, ticket-lookup and signed-link tokens use separate secrets.
+- **Rate limiting, signed one-time links and OTP confirmation** on every sensitive action.
+- **Pluggable WhatsApp provider** (Baileys or the official Meta Cloud API) behind one sender with an outbox.
+
+## Architecture
+
+```
+Next.js (pages + API routes, TypeScript)
+  ├─ src/lib/            domain logic: checkout, pricing, payouts, refunds, gate, promoters ...
+  ├─ src/pages/api/      REST endpoints: checkout, mpesa, intasend, tickets, staff, platform-admin
+  ├─ src/pages/api/cron  reconcile + scheduled jobs (reminders, expiries, surveys)
+  └─ prisma/             30 models on MongoDB
+Integrations: Safaricom Daraja (STK, B2C, B2B), IntaSend, WhatsApp, Africa's Talking SMS, Resend, Cloudinary
+Hosting: one long-running Node service on Render, health-checked, cron every 5 minutes
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run it locally
+
+```bash
+npm install
+# create .env with the variables listed in render.yaml (DATABASE_URL at minimum)
+npx prisma db push
+npm run dev              # http://localhost:3000
+```
+
+The sections below are the operator's guide: payments setup, secrets, jobs and deployment.
 
 ## Payments & Payouts (Kenya / Daraja)
 
