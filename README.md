@@ -2,7 +2,7 @@
 
 **Event ticketing and payments platform for Kenya.** Organisers sell tickets through M-Pesa and card, check people in at the gate (even offline), and withdraw their earnings to M-Pesa or a bank, with every shilling reconciled.
 
-**Live:** [tixflow-pxml.onrender.com](https://tixflow-pxml.onrender.com)
+**Live:** [tixflow.co.ke](https://tixflow.co.ke)
 
 ![Next.js](https://img.shields.io/badge/Next.js-000?logo=next.js) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) ![Prisma](https://img.shields.io/badge/Prisma-2D3748?logo=prisma) ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white) ![M-Pesa](https://img.shields.io/badge/M--Pesa_Daraja-4CAF50)
 
