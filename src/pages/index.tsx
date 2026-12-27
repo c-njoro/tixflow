@@ -7,6 +7,8 @@ import { useState } from "react";
 import type { GetServerSideProps } from "next";
 import Head from "next/head";
 import Link from "next/link";
+import Reveal from "@/components/site/Reveal";
+import Contours from "@/components/site/Contours";
 import { useRouter } from "next/router";
 import { ArrowRightIcon, CheckIcon, MagnifyingGlassIcon, TicketIcon } from "@heroicons/react/24/outline";
 import { listUpcomingCategories, listUpcomingEvents } from "@/lib/publicQueries";
@@ -140,10 +142,12 @@ export default function Home({ events, categories, category }: Props) {
 
       <SiteHeader />
 
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-14 sm:pt-20 pb-10">
-        <h1 className="font-display text-[3.25rem] sm:text-7xl lg:text-[5.5rem] leading-[0.95] font-semibold max-w-4xl">
-          What&apos;s on. <span className="text-slate-500">Get in.</span>
-        </h1>
+      <section className="relative overflow-hidden">
+        <Contours className="text-slate-800/70" />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-14 sm:pt-20 pb-10">
+        <Reveal as="h1" now className="font-display text-[3.25rem] sm:text-7xl lg:text-[5.5rem] leading-[0.95] font-semibold max-w-4xl w-fit">
+          What&apos;s on. <span className="font-serif text-accent-text">Get in.</span>
+        </Reveal>
         <p className="mt-6 text-lg text-slate-400 max-w-xl">
           Concerts, conferences, parties and more. Pay with M-Pesa or card — your ticket arrives instantly by email,
           WhatsApp or SMS.
@@ -190,13 +194,14 @@ export default function Home({ events, categories, category }: Props) {
             })}
           </div>
         )}
+        </div>
       </section>
 
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-24" aria-labelledby="upcoming">
         <div className="flex items-baseline justify-between gap-4 mb-6">
-          <h2 id="upcoming" className="font-display text-2xl font-semibold">
+          <Reveal as="h2" id="upcoming" className="font-display text-2xl font-semibold">
             {category ? `${category}` : "Coming up"}
-          </h2>
+          </Reveal>
           <span className="text-sm text-slate-500 tabular-nums">
             {events.length} event{events.length === 1 ? "" : "s"}
           </span>
@@ -237,10 +242,13 @@ export default function Home({ events, categories, category }: Props) {
         </p>
       </section>
 
-      <section className="border-t border-slate-800/60 bg-deep">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 grid gap-12 lg:grid-cols-[1.1fr_1fr] items-center">
+      <section className="relative overflow-hidden border-t border-slate-800/60 bg-deep">
+        <Contours className="text-slate-800/50" />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-20 grid gap-12 lg:grid-cols-[1.1fr_1fr] items-center">
           <div>
-            <h2 className="font-display text-4xl sm:text-5xl leading-[1.02] font-semibold">Running an event? Sell on Tixflow.</h2>
+            <Reveal as="h2" className="font-display text-4xl sm:text-5xl leading-[1.02] font-semibold w-fit">
+              Running an event? Sell on <span className="font-serif">Tixflow.</span>
+            </Reveal>
             <p className="mt-5 text-lg text-slate-400 max-w-lg">
               Your own event page, M-Pesa and card payments, promo codes and promoters, a box office and fast gate
               scanning with re-entry — plus scanners and staff to hire for the day. No monthly fee.

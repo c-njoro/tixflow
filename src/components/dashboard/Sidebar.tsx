@@ -37,7 +37,7 @@ export function Wordmark({ compact = false }: { compact?: boolean }) {
     <span className="inline-flex items-center gap-2 select-none">
       <span
         aria-hidden
-        className="grid place-items-center w-7 h-7 rounded-lg bg-slate-100 text-ink font-display text-[15px] font-bold leading-none"
+        className="grid place-items-center w-7 h-7 rounded-lg bg-accent text-accent-ink font-display text-[15px] font-bold leading-none"
       >
         t
       </span>

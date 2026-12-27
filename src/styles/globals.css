@@ -6,9 +6,12 @@
 /*
  * Tixflow — minimal, dark by default with a light mode.
  * Colour: the ink/panel palette (slate on near-black blue), with
- * emerald/rose/amber/sky reserved for state. Type: Bricolage Grotesque for
- * headlines (font-display), Geist for everything else, Geist Mono only for
- * ticket codes and figures.
+ * emerald/rose/amber/sky reserved for state, and one lime accent used as a
+ * touch only (heading wipes, a highlighted word, the logo tile, focus and
+ * selection) — never for whole surfaces or every button.
+ * Type: Mona Sans for everything (headlines run wider and tighter through
+ * .font-display), Instrument Serif italic for the odd accent word
+ * (font-serif), Geist Mono only for ticket codes and figures.
  *
  * Light mode (<html data-theme="light">, set in _document) works by
  * redefining the colour variables every utility reads, so pages keep using
@@ -21,8 +24,9 @@
  */
 
 @theme {
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Bricolage Grotesque Variable", "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Mona Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
   --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --color-ink: #0b0f17; /* page */
@@ -30,16 +34,22 @@
   --color-panel: #0e131f; /* cards, sidebar */
   --color-raised: #131924; /* floating bars, popovers, row hover */
 
+  /* The one accent. As a fill it always carries dark text (accent-ink); as
+     text, use accent-text, which darkens in light mode so it stays legible. */
+  --color-accent: #d4ff3a;
+  --color-accent-ink: #0b0f17;
+  --color-accent-text: #d4ff3a;
+
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
   color-scheme: dark;
-  --focus: #e2e8f0;
+  --focus: #d4ff3a;
   --meter-track: #0c2a40; /* empty part of the sky-blue meters */
   --scroll-thumb: #232b3a;
   --scroll-thumb-hover: #33405a;
-  --selection: rgba(226, 232, 240, 0.22);
+  --selection: rgba(212, 255, 58, 0.28);
 }
 
 /* Light mode: near-white, never pure white, in the same cool slate family. */
@@ -49,7 +59,8 @@
   --meter-track: #dbeafe;
   --scroll-thumb: #cdd5e0;
   --scroll-thumb-hover: #aab6c6;
-  --selection: rgba(15, 23, 42, 0.14);
+  --selection: rgba(132, 170, 0, 0.22);
+  --color-accent-text: #4d6b00;
 
   --color-ink: #f2f4f7;
   --color-deep: #e9edf2;
@@ -214,18 +225,25 @@ body {
   background: var(--color-ink);
   color: var(--color-slate-200);
   font-family: var(--font-sans);
-  font-feature-settings: "ss01", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   caret-color: var(--color-slate-50);
 }
 
-/* Headlines: the display face, tight but never cramped. */
+/* Headlines: Mona Sans a touch wider and tighter, so big type has presence. */
 .font-display {
   font-family: var(--font-display);
-  font-optical-sizing: auto;
-  letter-spacing: -0.025em;
-  font-variation-settings: "wdth" 96;
+  font-stretch: 108%;
+  letter-spacing: -0.03em;
+}
+
+/* The accent word in a headline: serif italic, never bold. */
+.font-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: normal;
+  letter-spacing: -0.01em;
 }
 
 h1,
@@ -238,10 +256,15 @@ p {
   text-wrap: pretty;
 }
 
-/* Figures line up in tables, totals and counters. */
-.font-mono,
+/* Figures: Mona Sans's tabular digits draw a slashed zero (prices and times
+   read as struck through), so numbers use its normal digits everywhere,
+   overriding the tabular-nums utility. Geist Mono (ticket codes) is already
+   fixed-width. */
 .tabular-nums,
 table {
+  font-variant-numeric: normal;
+}
+.font-mono {
   font-variant-numeric: tabular-nums;
 }
 .font-mono {
@@ -343,7 +366,86 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   animation: fade-up 0.5s var(--ease-out-expo) both;
 }
 
+/* Heading wipe (src/components/site/Reveal.tsx): a lime bar sweeps across
+   left to right, the text is there when it pulls away. .reveal-now plays on
+   first paint (for the hero); [data-reveal="in"] plays when scrolled to.
+   Headings already on screen at load are never hidden. */
+.reveal {
+  position: relative;
+}
+.reveal-inner {
+  display: block;
+}
+.reveal::after {
+  content: "";
+  position: absolute;
+  inset: 0.04em -0.06em;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  pointer-events: none;
+}
+.reveal[data-reveal="out"] .reveal-inner {
+  opacity: 0;
+}
+.reveal-now .reveal-inner,
+.reveal[data-reveal="in"] .reveal-inner {
+  animation: reveal-ink 0.9s var(--reveal-delay, 0ms) both;
+}
+.reveal-now::after,
+.reveal[data-reveal="in"]::after {
+  animation: reveal-bar 0.9s var(--ease-out-expo) var(--reveal-delay, 0ms) both;
+}
+@keyframes reveal-bar {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  45% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  55% {
+    transform: scaleX(1);
+    transform-origin: right;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+}
+@keyframes reveal-ink {
+  0%,
+  49% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Contour lines (src/components/site/Contours.tsx): drift very slowly. */
+.contours {
+  animation: contour-drift 40s ease-in-out infinite alternate;
+}
+@keyframes contour-drift {
+  from {
+    transform: translate3d(-1.5%, 0, 0) rotate(-1deg) scale(1.04);
+  }
+  to {
+    transform: translate3d(1.5%, -2%, 0) rotate(1deg) scale(1.04);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .reveal::after {
+    display: none;
+  }
+  .reveal .reveal-inner {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
   *,
   *::before,
   *::after {

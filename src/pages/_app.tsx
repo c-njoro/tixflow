@@ -1,7 +1,7 @@
 // pages/_app.tsx
-import "@fontsource-variable/geist";
+import "@fontsource-variable/mona-sans/wdth.css";
 import "@fontsource-variable/geist-mono";
-import "@fontsource-variable/bricolage-grotesque/standard.css";
+import "@fontsource/instrument-serif/latin-400-italic.css";
 import "@/styles/globals.css";
 import type { AppProps } from "next/app";
 import { useRouter } from "next/router";

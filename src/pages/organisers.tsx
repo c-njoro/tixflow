@@ -8,6 +8,8 @@ import type { GetStaticProps } from "next";
 import { ArrowRightIcon, CheckIcon, PlusIcon } from "@heroicons/react/24/outline";
 import { FEE_PERCENT, MIN_TICKET_FEE, RENTAL_RATES, ROOM_SIZES } from "@/lib/plans";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import Reveal from "@/components/site/Reveal";
+import Contours from "@/components/site/Contours";
 
 interface Pricing {
   feePercent: number;
@@ -99,10 +101,12 @@ export default function OrganisersPage({ pricing }: { pricing: Pricing }) {
       <SiteHeader cta="buyer" />
 
       {/* Hero */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-20">
-        <h1 className="font-display text-[3.25rem] sm:text-7xl lg:text-[5.75rem] leading-[0.94] font-semibold max-w-5xl">
-          Sell tickets. <span className="text-slate-500">Run the gate.</span> Get paid.
-        </h1>
+      <section className="relative overflow-hidden">
+        <Contours className="text-slate-800/70" />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-20">
+        <Reveal as="h1" now className="font-display text-[3.25rem] sm:text-7xl lg:text-[5.75rem] leading-[0.94] font-semibold max-w-5xl w-fit">
+          Sell tickets. <span className="text-slate-500">Run the gate.</span> Get <span className="font-serif text-accent-text">paid.</span>
+        </Reveal>
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <p className="text-lg sm:text-xl text-slate-400 max-w-2xl leading-relaxed">
             Tixflow is everything you need to run ticketed events in Kenya — your own event page, M-Pesa and card
@@ -126,6 +130,7 @@ export default function OrganisersPage({ pricing }: { pricing: Pricing }) {
           </div>
         </div>
         <p className="mt-6 text-sm text-slate-500">No monthly fee. We only make money when you do.</p>
+        </div>
       </section>
 
       {/* Capabilities */}
@@ -134,7 +139,7 @@ export default function OrganisersPage({ pricing }: { pricing: Pricing }) {
           {CAPABILITIES.map((group) => (
             <div key={group.heading} className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] py-16 border-b border-slate-800/60 last:border-b-0">
               <div className="lg:sticky lg:top-24 self-start">
-                <h2 className="font-display text-4xl font-semibold">{group.heading}</h2>
+                <Reveal as="h2" className="font-display text-4xl font-semibold w-fit">{group.heading}</Reveal>
                 <p className="mt-3 text-slate-400 max-w-xs">{group.summary}</p>
               </div>
               <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
@@ -153,7 +158,7 @@ export default function OrganisersPage({ pricing }: { pricing: Pricing }) {
       {/* How it works */}
       <section className="border-t border-slate-800/60 bg-deep">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20">
-          <h2 className="font-display text-4xl sm:text-5xl font-semibold max-w-xl leading-[1.02]">From sign-up to sold out</h2>
+          <Reveal as="h2" className="font-display text-4xl sm:text-5xl font-semibold max-w-xl leading-[1.02] w-fit">From sign-up to <span className="font-serif">sold out</span></Reveal>
           <ol className="mt-12 grid gap-px bg-slate-800/70 rounded-2xl overflow-hidden sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((step, i) => (
               <li key={step.title} className="bg-deep p-6">
@@ -170,7 +175,7 @@ export default function OrganisersPage({ pricing }: { pricing: Pricing }) {
       <section id="pricing" className="border-t border-slate-800/60 scroll-mt-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20">
           <div className="max-w-2xl">
-            <h2 className="font-display text-4xl sm:text-5xl font-semibold leading-[1.02]">Simple, honest pricing</h2>
+            <Reveal as="h2" className="font-display text-4xl sm:text-5xl font-semibold leading-[1.02] w-fit">Simple, <span className="font-serif">honest</span> pricing</Reveal>
             <p className="mt-4 text-lg text-slate-400">
               No setup fee. No subscription. Paid events pay per ticket sold. Free events pay only for the Event Space rooms they open.
             </p>
@@ -265,7 +270,7 @@ export default function OrganisersPage({ pricing }: { pricing: Pricing }) {
       {/* FAQ */}
       <section className="border-t border-slate-800/60">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 grid gap-10 lg:grid-cols-[1fr_2fr]">
-          <h2 className="font-display text-4xl font-semibold">Questions, answered</h2>
+          <Reveal as="h2" className="font-display text-4xl font-semibold w-fit self-start">Questions, answered</Reveal>
           <div className="divide-y divide-slate-800/70 border-y border-slate-800/70">
             {FAQS.map((faq) => (
               <details key={faq.q} className="group py-5">
@@ -281,11 +286,12 @@ export default function OrganisersPage({ pricing }: { pricing: Pricing }) {
       </section>
 
       {/* Final CTA */}
-      <section className="border-t border-slate-800/60 bg-deep">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-24">
-          <h2 className="font-display text-4xl sm:text-6xl font-semibold leading-[1] max-w-3xl">
-            Your next event deserves better than a group chat and a cash box.
-          </h2>
+      <section className="relative overflow-hidden border-t border-slate-800/60 bg-deep">
+        <Contours className="text-slate-800/50" />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-24">
+          <Reveal as="h2" className="font-display text-4xl sm:text-6xl font-semibold leading-[1] max-w-3xl w-fit">
+            Your next event deserves better than a group chat and a <span className="font-serif">cash box.</span>
+          </Reveal>
           <Link
             href="/auth"
             className="mt-10 h-12 px-6 inline-flex items-center gap-2 rounded-xl text-sm font-medium bg-slate-100 text-ink hover:bg-white transition-colors"

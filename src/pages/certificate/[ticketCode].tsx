@@ -151,7 +151,7 @@ export default function CertificatePage() {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={cert.logoUrl} alt="" className="h-[18mm] w-auto object-contain" />
               )}
-              <p style={{ fontFamily: '"Geist Variable", Arial, sans-serif' }} className="text-[11pt] tracking-[0.3em] uppercase text-[#0b3a5c]">
+              <p style={{ fontFamily: '"Mona Sans Variable", Arial, sans-serif' }} className="text-[11pt] tracking-[0.3em] uppercase text-[#0b3a5c]">
                 {cert.organiser}
               </p>
             </div>
@@ -168,7 +168,7 @@ export default function CertificatePage() {
               {cert.note && <p className="text-[12pt] text-[#0b3a5c] font-semibold">{cert.note}</p>}
             </div>
 
-            <div className="w-full flex items-end justify-between" style={{ fontFamily: '"Geist Variable", Arial, sans-serif' }}>
+            <div className="w-full flex items-end justify-between" style={{ fontFamily: '"Mona Sans Variable", Arial, sans-serif' }}>
               <div className="text-left text-[8pt] text-slate-400 leading-relaxed">
                 Certificate ID: {cert.certificateId}
                 {cert.attendedAt && (
