@@ -9,15 +9,10 @@
 // WebP/AVIF), and the viewer loads one large photo at a time.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeftIcon, ChevronRightIcon, XMarkIcon } from "@heroicons/react/24/outline";
+import { sized } from "@/lib/images";
 
 const MAX_TILES = 7;
 
-// Ask Cloudinary for a resized copy; other hosts get the original.
-export function sized(url: string, width: number) {
-  return url.includes("res.cloudinary.com") && url.includes("/upload/")
-    ? url.replace("/upload/", `/upload/f_auto,q_auto,c_limit,w_${width}/`)
-    : url;
-}
 
 function Tile({ url, index, big, onOpen, more }: { url: string; index: number; big: boolean; onOpen: () => void; more?: number }) {
   const [loaded, setLoaded] = useState(false);

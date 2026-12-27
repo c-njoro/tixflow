@@ -366,6 +366,29 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   animation: fade-up 0.5s var(--ease-out-expo) both;
 }
 
+/* Dashboard page changes: a short, small rise, so working screens feel
+   responsive without making anyone wait. No transform at rest, so fixed
+   and sticky children inside pages keep working. */
+.animate-page-in {
+  animation: page-in 0.35s var(--ease-out-expo);
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* The active dashboard menu item's lime marker grows in. */
+.nav-marker {
+  animation: nav-marker 0.4s var(--ease-out-expo);
+}
+@keyframes nav-marker {
+  from {
+    transform: scaleY(0);
+  }
+}
+
 /* Heading wipe (src/components/site/Reveal.tsx): a lime bar sweeps across
    left to right, the text is there when it pulls away. .reveal-now plays on
    first paint (for the hero); [data-reveal="in"] plays when scrolled to.
@@ -489,6 +512,32 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   from {
     transform: scale(1.45);
     color: var(--color-accent-text);
+  }
+}
+
+/* Poster fan (src/components/site/PosterFan.tsx): --o is a card's offset
+   from the middle (-2…2), --i its order. Cards deal out from a stack on
+   load (fill: backwards, so hover transitions still run afterwards). */
+.poster-card {
+  transform-origin: 50% 125%;
+  transform: translateX(calc(var(--o) * 3.1rem)) rotate(calc(var(--o) * 8deg));
+  transition: transform 0.55s var(--ease-out-expo), border-color 0.3s;
+  animation: poster-deal 0.9s var(--ease-out-expo) calc(var(--i) * 90ms + 250ms) backwards;
+}
+.poster-fan:hover .poster-card,
+.poster-fan:focus-within .poster-card {
+  transform: translateX(calc(var(--o) * 4.3rem)) rotate(calc(var(--o) * 11deg));
+}
+.poster-fan .poster-card:hover,
+.poster-fan .poster-card:focus-visible {
+  transform: translateX(calc(var(--o) * 4.3rem)) rotate(calc(var(--o) * 11deg)) translateY(-1.25rem);
+  border-color: var(--color-accent);
+  z-index: 20 !important;
+}
+@keyframes poster-deal {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem) rotate(0deg);
   }
 }
 

@@ -7,7 +7,8 @@ import { captureRef, getRef } from '@/lib/referral';
 import TicketCard from '@/components/TicketCard';
 import WaitlistJoin from '@/components/WaitlistJoin';
 import GroupStart from '@/components/GroupStart';
-import EventGallery, { sized } from '@/components/site/EventGallery';
+import EventGallery from '@/components/site/EventGallery';
+import { sized } from '@/lib/images';
 import Reveal from '@/components/site/Reveal';
 import {
   MapPinIcon,

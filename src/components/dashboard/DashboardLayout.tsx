@@ -65,7 +65,13 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
         </header>
 
         <main className="flex-1 overflow-y-auto">
-          <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-10 py-6 md:py-10">{children}</div>
+          <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-10 py-6 md:py-10">
+            {/* Keyed by page (not query) so moving between pages fades in,
+                while ?tab= style changes keep their state. */}
+            <div key={router.pathname} className="animate-page-in">
+              {children}
+            </div>
+          </div>
         </main>
       </div>
 
@@ -84,10 +90,11 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                 key={item.name}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex items-center gap-3 px-3 h-12 rounded-lg text-base font-medium ${
+                className={`relative flex items-center gap-3 px-3 h-12 rounded-lg text-base font-medium ${
                   active ? "bg-slate-800/70 text-white" : "text-slate-300"
                 }`}
               >
+                {active && <span aria-hidden className="absolute left-0 top-3 bottom-3 w-[3px] rounded-r-full bg-accent" />}
                 <Icon className="w-5 h-5 text-slate-500" />
                 {item.name}
               </Link>

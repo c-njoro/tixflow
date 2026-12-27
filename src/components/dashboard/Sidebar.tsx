@@ -74,10 +74,11 @@ export default function Sidebar({ collapsed, onToggle }: SidebarProps) {
               href={item.href}
               title={collapsed ? item.name : undefined}
               aria-current={active ? 'page' : undefined}
-              className={`group flex items-center gap-3 rounded-lg text-sm transition-colors ${
+              className={`group relative flex items-center gap-3 rounded-lg text-sm transition-colors ${
                 collapsed ? 'justify-center h-10' : 'px-3 h-9'
               } ${active ? 'bg-slate-800/70 text-white' : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/30'}`}
             >
+              {active && <span aria-hidden className="nav-marker absolute -left-3 top-2 bottom-2 w-[3px] rounded-r-full bg-accent" />}
               <Icon className={`w-[18px] h-[18px] shrink-0 ${active ? 'text-white' : 'text-slate-500 group-hover:text-slate-300'}`} />
               {!collapsed && <span className="font-medium">{item.name}</span>}
             </Link>

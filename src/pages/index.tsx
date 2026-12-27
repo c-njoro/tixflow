@@ -9,6 +9,7 @@ import Head from "next/head";
 import Link from "next/link";
 import Reveal from "@/components/site/Reveal";
 import Contours from "@/components/site/Contours";
+import PosterFan from "@/components/site/PosterFan";
 import { useRouter } from "next/router";
 import { ArrowRightIcon, CheckIcon, MagnifyingGlassIcon, TicketIcon } from "@heroicons/react/24/outline";
 import { listUpcomingCategories, listUpcomingEvents } from "@/lib/publicQueries";
@@ -145,7 +146,15 @@ export default function Home({ events, categories, category }: Props) {
       <section className="relative overflow-hidden">
         <Contours className="text-slate-800/70" />
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-14 sm:pt-20 pb-10">
-        <Reveal as="h1" now className="font-display text-[3.25rem] sm:text-7xl lg:text-[5.5rem] leading-[0.95] font-semibold max-w-4xl w-fit">
+        {/* Wide screens only: the fan needs room beside the headline. */}
+        <div className="hidden xl:block absolute right-2 top-20">
+          <PosterFan
+            posters={events.flatMap((e) =>
+              e.coverImageUrl ? [{ href: `/${e.tenant.slug}/${e.slug}`, title: e.title, coverImageUrl: e.coverImageUrl }] : []
+            )}
+          />
+        </div>
+        <Reveal as="h1" now className="font-display text-[3.25rem] sm:text-7xl lg:text-[5.5rem] leading-[0.95] font-semibold max-w-4xl xl:max-w-[40rem] w-fit">
           What&apos;s on. <span className="font-serif text-accent-text">Get in.</span>
         </Reveal>
         <p className="mt-6 text-lg text-slate-400 max-w-xl">

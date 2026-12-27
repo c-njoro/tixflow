@@ -88,7 +88,15 @@ export default function DashboardHome() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl font-semibold text-white">{user ? `Hi, ${user.name.split(' ')[0]}` : 'Dashboard'}</h1>
+          <h1 className="font-display text-3xl font-semibold text-white">
+            {user ? (
+              <>
+                Hi, <span className="font-serif text-accent-text">{user.name.split(' ')[0]}</span>
+              </>
+            ) : (
+              'Dashboard'
+            )}
+          </h1>
           <p className="text-sm text-slate-400 mt-1">Here&apos;s how your events are doing.</p>
         </div>
         <Link
