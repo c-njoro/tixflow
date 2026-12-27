@@ -51,8 +51,8 @@ interface Props {
     endDate: string | null;
     location: string;
     coverImageUrl: string | null;
-    galleryImageUrls?: string[];
-    galleryImages?: { url: string; publicId: string }[];
+    // Plain URLs: getPublicEvent (src/lib/publicQueries.ts) drops Cloudinary ids.
+    galleryImages?: string[];
     ticketTiers: Tier[];
     // Lipa Pole Pole terms while new plans can be started, else null.
     installments: { minDepositPercent: number; dueAt: string } | null;
@@ -391,11 +391,7 @@ export default function PublicEventPage({ tenant, event, cardPayments }: Props) 
   const eventDate = new Date(event.date);
   const isUpcoming = eventDate > new Date();
 
-  // Compute gallery URLs from either format
-  const galleryUrls =
-    event.galleryImageUrls ||
-    event.galleryImages?.map((img) => img.url) ||
-    [];
+  const galleryUrls = event.galleryImages ?? [];
 
   const nairobi = { timeZone: 'Africa/Nairobi' } as const;
   const dateLine = eventDate.toLocaleDateString('en-KE', { ...nairobi, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
