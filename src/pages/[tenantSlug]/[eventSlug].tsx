@@ -7,6 +7,8 @@ import { captureRef, getRef } from '@/lib/referral';
 import TicketCard from '@/components/TicketCard';
 import WaitlistJoin from '@/components/WaitlistJoin';
 import GroupStart from '@/components/GroupStart';
+import EventGallery, { sized } from '@/components/site/EventGallery';
+import Reveal from '@/components/site/Reveal';
 import {
   MapPinIcon,
   CalendarIcon,
@@ -426,7 +428,7 @@ export default function PublicEventPage({ tenant, event, cardPayments }: Props) 
         {event.coverImageUrl && (
           <div className="relative overflow-hidden rounded-2xl border border-slate-800/70 bg-raised aspect-[16/9] sm:aspect-[21/9]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={event.coverImageUrl} alt={event.title} className="absolute inset-0 w-full h-full object-cover" />
+            <img src={sized(event.coverImageUrl, 1800)} alt={event.title} fetchPriority="high" className="cover-settle absolute inset-0 w-full h-full object-cover" />
           </div>
         )}
 
@@ -443,7 +445,9 @@ export default function PublicEventPage({ tenant, event, cardPayments }: Props) 
               )}
             </div>
 
-            <h1 className="mt-3 font-display text-[2.5rem] sm:text-6xl leading-[1] font-semibold">{event.title}</h1>
+            <Reveal as="h1" now delay={250} className="mt-3 font-display text-[2.5rem] sm:text-6xl leading-[1] font-semibold w-fit max-w-full">
+              {event.title}
+            </Reveal>
 
             <dl className="mt-8 grid gap-4 sm:grid-cols-2 border-y border-slate-800/70 py-6">
               <div className="flex gap-3">
@@ -480,15 +484,10 @@ export default function PublicEventPage({ tenant, event, cardPayments }: Props) 
 
             {galleryUrls.length > 0 && (
               <div className="mt-10">
-                <h2 className="text-sm font-medium text-slate-400">Gallery</h2>
-                <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  {galleryUrls.map((url, i) => (
-                    <div key={i} className="aspect-[4/3] overflow-hidden rounded-xl border border-slate-800/70 bg-raised">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={url} alt="" loading="lazy" className="w-full h-full object-cover" />
-                    </div>
-                  ))}
-                </div>
+                <h2 className="text-sm font-medium text-slate-400">
+                  Gallery <span className="text-slate-600 tabular-nums">· {galleryUrls.length}</span>
+                </h2>
+                <EventGallery urls={galleryUrls} title={event.title} />
               </div>
             )}
           </div>
@@ -576,7 +575,7 @@ export default function PublicEventPage({ tenant, event, cardPayments }: Props) 
                               <MinusIcon className="w-3.5 h-3.5" />
                             </button>
                             <span className="w-6 text-center text-sm font-medium tabular-nums">
-                              {qty}
+                              <span key={qty} className={qty > 0 ? "qty-bump" : undefined}>{qty}</span>
                             </span>
                             <button
                               type="button"

@@ -437,6 +437,61 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   }
 }
 
+/* Event page (src/pages/[tenantSlug]/[eventSlug].tsx). */
+/* The cover settles in from a slight zoom. */
+.cover-settle {
+  animation: cover-settle 1.6s var(--ease-out-expo) both;
+}
+@keyframes cover-settle {
+  from {
+    transform: scale(1.08);
+    opacity: 0.4;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+/* Gallery tiles rise in, staggered, once the grid is scrolled to
+   (EventGallery sets data-stage; the delay is inline per tile). Tiles are
+   only hidden once JS has seen the grid below the fold. */
+.gallery[data-stage="out"] .gallery-tile {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.gallery[data-stage="in"] .gallery-tile {
+  animation: fade-up 0.7s var(--ease-out-expo) both;
+}
+/* The full-screen viewer and each photo in it. */
+.viewer {
+  animation: viewer-in 0.25s ease-out both;
+}
+.viewer-photo {
+  animation: viewer-photo 0.45s var(--ease-out-expo) both;
+}
+@keyframes viewer-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes viewer-photo {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+/* A ticket quantity gives a small bump when it changes (keyed remount). */
+.qty-bump {
+  display: inline-block;
+  animation: qty-bump 0.3s var(--ease-out-expo);
+}
+@keyframes qty-bump {
+  from {
+    transform: scale(1.45);
+    color: var(--color-accent-text);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal::after {
     display: none;
